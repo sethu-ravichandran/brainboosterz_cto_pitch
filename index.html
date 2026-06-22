@@ -163,22 +163,27 @@
         visibility: hidden;
         pointer-events: none;
         transition:
-          opacity 0.6s cubic-bezier(0.22, 0.7, 0.2, 1),
-          transform 0.65s cubic-bezier(0.22, 0.7, 0.2, 1);
-        transform: translateY(24px);
+          opacity 0.85s cubic-bezier(0.22, 0.7, 0.2, 1),
+          transform 0.85s cubic-bezier(0.22, 0.7, 0.2, 1),
+          filter 0.85s cubic-bezier(0.22, 0.7, 0.2, 1);
+        transform: scale(1.06) translateY(10px);
+        filter: blur(10px);
         overflow-y: auto;
         overflow-x: hidden;
         z-index: 2;
         background: transparent;
+        will-change: transform, opacity, filter;
       }
       .slide.active {
         opacity: 1;
         visibility: visible;
         pointer-events: all;
-        transform: none;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
       }
       .slide.was-prev {
-        transform: translateY(-20px);
+        transform: scale(0.94) translateY(-10px);
+        filter: blur(10px);
       }
 
       .slide-inner {
@@ -1089,19 +1094,19 @@
         gap: 8px;
       }
       .okr-kr {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(38, 37, 33, 0.04);
+        border: 1px solid rgba(38, 37, 33, 0.12);
         padding: 10px 14px;
       }
       .okr-kr .kt {
         font-family: var(--mono);
         font-size: 10px;
         letter-spacing: 0.1em;
-        color: var(--clay);
+        color: var(--clay-d);
       }
       .okr-kr .kv {
         font-size: 13px;
-        color: #ddd9d1;
+        color: var(--ink);
         margin-top: 3px;
       }
       .okr-kr .km {
@@ -1558,6 +1563,7 @@
         }
         .slide {
           transform: none !important;
+          filter: none !important;
         }
       }
 
